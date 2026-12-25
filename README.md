@@ -1,4 +1,4 @@
-# Podium Maestro
+# PodiumMaestro
 
 *Van plattegrond tot première*
 
@@ -16,7 +16,8 @@ Een opstellingsplanner voor harmonie, fanfare, brassband, bigband en symfonieork
 - Rijen in een boog of helemaal recht
 - Rijafstand, stoelbreedte en ruimte tussen de stoelen apart instelbaar, met uitvullen van de rij als losse optie
 - Verhogingen per rij of vrij getekend
-- Spelers verslepen, draaien en een naam geven, of een ledenlijst uit Excel plakken
+- Spelers naar een andere plek of rij slepen: de rijen schuiven op en alles beweegt mee met de bocht en de rijafstand
+- Spelers draaien en een naam geven, of een ledenlijst uit Excel plakken
 - Waarschuwing als iemand buiten het podium of half op een verhoging staat
 
 **3D-beeld**

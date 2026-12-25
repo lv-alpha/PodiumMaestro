@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Podium Maestro</title>
-<meta name="claude:search" content="Podium Maestro, van plattegrond tot première. Opstellingsplanner voor harmonie, fanfare, brassband en symfonieorkest. Je kiest instrumenten en aantallen, geeft breedte, diepte of vierkante meters van het podium op en krijgt een plattegrond op schaal met spelersnamen, een sfeervol 3D-zaalbeeld met kiesbare podiumverlichting en een pdf met orkestnaam. Lint met tabbladen Podium, Bezetting, Opstelling en Zaal en licht, stoelen op bogen in sectiekleuren. Ook: orchestra seating chart, stage plot, podiumplan.">
+<title>PodiumMaestro</title>
+<meta name="claude:search" content="PodiumMaestro, van plattegrond tot première. Opstellingsplanner voor harmonie, fanfare, brassband en symfonieorkest. Je kiest instrumenten en aantallen, geeft breedte, diepte of vierkante meters van het podium op en krijgt een plattegrond op schaal met spelersnamen, een sfeervol 3D-zaalbeeld met kiesbare podiumverlichting en een pdf met orkestnaam. Lint met tabbladen Podium, Bezetting, Opstelling en Zaal en licht, stoelen op bogen in sectiekleuren. Ook: orchestra seating chart, stage plot, podiumplan.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17181b);--side:light-dark(#f1f1f6,#0f1012);--card:light-dark(#fff,#1e2024);--ink:light-dark(#1b1b1f,#f1f1f4);--mut:light-dark(#62626b,#a5a6b0);--line:light-dark(#d5d5dc,#3a3c43);--fill:light-dark(#e4e4ea,#303238);--blue:light-dark(#0068e0,#5aa7ff);--btn:#0068e0;--red:light-dark(#c8232c,#ff7b7b);--green:#2fb457;--floor:light-dark(#fbf7f0,#24221f);--grid:light-dark(#ebe3d6,#33302b);--riser:light-dark(#8a6a3a,#c9a877)}
@@ -48,7 +48,7 @@ dialog{border:0;border-radius:16px;padding:22px;width:min(620px,calc(100vw - 24p
 </style>
 <header>
 <svg width="38" height="30" viewBox="-19 -26 38 30" aria-hidden="true"><g fill="none" stroke-width="5"><path d="M-16 0A16 16 0 0 1-4-15.5" stroke="#e58b8b"/><path d="M-2-16A16 16 0 0 1 16 0" stroke="#6ba5dc" stroke-dasharray="11 2"/><path d="M-8.500 0A8.500 8.500 0 0 1 8.500 0" stroke="#e8b757" stroke-dasharray="8 1.500"/></g><circle cy="0" r="2.600" fill="currentColor"/></svg>
-<div id="brand"><b>Podium Maestro</b><span>van plattegrond tot première</span></div>
+<div id="brand"><b>PodiumMaestro</b><span>van plattegrond tot première</span></div>
 <input id="title" type="text" aria-label="Titel van de opstelling">
 <button class="ic" id="undo" aria-label="Ongedaan maken" title="Ongedaan maken (Ctrl+Z)"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.800"><path d="M7 4 3 8l4 4M3 8h9a4.500 4.500 0 0 1 0 9H8"/></svg></button>
 <button class="ic" id="redo" aria-label="Opnieuw" title="Opnieuw (Ctrl+Y)"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.800"><path d="m13 4 4 4-4 4M17 8H8a4.500 4.500 0 0 0 0 9h4"/></svg></button>
@@ -73,6 +73,7 @@ nav #fold{margin-left:auto;font-size:14px;color:var(--mut)}
 label.f textarea{color:var(--ink);font-size:15px}#rib label.f,#rib .fl0{display:grid;gap:4px;font-size:13px;color:var(--mut)}#rib .seg,#rib .g button{height:36px;min-height:36px;font-size:15px;color:var(--ink)}
 #rib .seg button{min-height:32px;height:32px;padding:0 11px;flex:1 0 auto}#rib .g>div>button{color:var(--blue)}#rib .g>div>button.pri{color:#fff}#rib .g>div>button.del{color:var(--red)}
 #rib input[type=range]{width:100%;height:36px;margin:0}#rib input:disabled{opacity:.35}#rib label.f>span:first-child{white-space:nowrap}
+#rib .ico{display:inline-flex;align-items:center;gap:7px;color:var(--blue)}#rib .seg .ico{color:var(--ink)}#rib ol{margin:0;padding-left:18px;font-size:13px;line-height:1.4;color:var(--mut);align-self:center}
 .c{display:flex;align-items:center;gap:7px;min-height:36px;white-space:nowrap}.c input[type=checkbox]{appearance:auto;width:18px;height:18px;accent-color:var(--btn)}.c input[type=checkbox]::after{display:none}
 #pop label.n{width:84px}#pop label.f:not(.n){width:130px}#pop label.nmw{width:190px!important}#rib .who{height:36px;display:flex;align-items:center;font-size:17px;font-weight:600;white-space:nowrap}#rib .hint{font-size:13px;color:var(--mut);max-width:260px;align-self:center;line-height:1.35}
 body.fold #rib{display:none}
@@ -124,7 +125,7 @@ nav button{display:grid;justify-items:center;align-content:center;gap:2px;font-s
 <div id="rib">
 <div class="tab" data-t="podium"><div class="g"><b>Afmetingen</b><div><label class="f" style="width:84px">Breedte (m)<input id="w" type="number" min="3" max="40" step="0.5"></label><label class="f" style="width:84px">Diepte (m)<input id="d" type="number" min="3" max="40" step="0.5"></label><label class="f" style="width:84px">Vlak (m²)<input id="area" type="number" min="9" max="1200" step="1" title="Vul alleen de oppervlakte in, dan blijven de verhoudingen gelijk"></label></div></div>
 <div class="g"><b>Vorm</b><div><div class="seg" id="shape" role="group" aria-label="Vorm van het podium"><button data-v="rect">Recht</button><button data-v="trap">Trapezium</button><button data-v="half">Halfrond</button></div></div></div>
-<div class="g"><b>Verhogingen</b><div><div class="seg" id="rmode" role="group" aria-label="Verhogingen"><button data-v="geen">Geen</button><button data-v="rij">Per rij</button><button data-v="vrij">Tekenen</button></div><span id="riserset" style="display:flex;gap:10px"><label class="f" style="width:66px">Vanaf rij<input id="rfrom" type="number" min="1" max="9"></label><label class="f" style="width:76px">Trede (cm)<input id="rh" type="number" min="10" max="60" step="5"></label></span><span id="platset" style="display:flex;gap:8px"><button data-p="rect">Rechthoek</button><button data-p="vorm">Vrije vorm</button></span></div></div>
+<div class="g"><b>Verhogingen</b><div><div class="seg" id="rmode" role="group" aria-label="Verhogingen"><button data-v="geen">Geen</button><button data-v="rij">Per rij</button><button data-v="vrij">Zelf tekenen</button></div><span id="riserset" style="display:flex;gap:10px"><label class="f" style="width:66px">Vanaf rij<input id="rfrom" type="number" min="1" max="9"></label><label class="f" style="width:76px">Trede (cm)<input id="rh" type="number" min="10" max="60" step="5"></label></span><span id="platset" class="fl0"><span>Nieuwe verhoging tekenen</span><span style="display:flex;gap:8px"><button class="ico" data-p="rect" title="Sleep een rechthoek op het podium"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.700" aria-hidden="true"><path d="M2 4.500h14v9H2Z"/></svg>Rechthoek</button><button class="ico" data-p="vorm" title="Klik de hoekpunten een voor een aan"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.700" aria-hidden="true"><path d="M3 6 10 2.500 16 8 12.500 15.500 4 14Z"/></svg>Vrije vorm</button></span></span></div></div>
 <div class="g"><b>Los materiaal</b><div><label class="f" style="width:150px">Toevoegen<select id="eq"></select></label><button id="eqAdd">Plaatsen</button></div></div>
 </div>
 <div class="tab" data-t="bezetting" hidden><div class="g"><b>Instrument toevoegen</b><div><label class="f" style="width:180px">Instrument<select id="inst"></select></label><label class="f" style="width:68px">Aantal<input id="cnt" type="number" min="1" max="40" value="1"></label><label class="f" style="width:134px">Rij<select id="row"></select></label><button class="pri" id="add">Toevoegen</button></div></div>
@@ -236,12 +237,12 @@ function clean(o){const b=mk('Leeg podium');if(!o||!Array.isArray(o.secs))return
  if('seat'in o){s.seat=num(o.seat,.4,.7,.5);s.bet=num(o.bet,.05,1,.25);if(o.oud)s.oud=1}else{s.bet=Math.round((num(o.sp,.6,1.1,.75)-.5)*100)/100;s.oud=1;if(!('just'in o))s.just=true}
  s.secs=o.secs.filter(x=>x&&I[x.i]).slice(0,120).map(x=>({id:num(x.id,1,1e9,uid++),i:x.i,n:Math.round(num(x.n,1,40,1)),r:Math.round(num(x.r,1,9,1)),part:String(x.part||'').slice(0,6)}));
  s.eq=(o.eq||[]).slice(0,60).map(e=>({id:num(e.id,1,1e9,uid++),n:String(e.n||'Blok').slice(0,30),w:num(e.w,.2,10,1),d:num(e.d,.2,10,1),h:num(e.h,.05,4,1),x:num(e.x,-40,40,0),y:num(e.y,-20,60,1),r:num(e.r,-180,180,0)}));
- for(const k in o.pos||{}){const p=o.pos[k];if(/^\d+:\d+$/.test(k)&&Array.isArray(p))s.pos[k]=[num(p[0],-40,40,0),num(p[1],-20,60,0),num(p[2],-180,180,0)]}
+ for(const k in o.pos||{}){const p=o.pos[k];if(/^\d+:\d+$/.test(k)&&Array.isArray(p))s.pos[k]=[num(p[0],-80,80,0),num(p[1],-40,60,0),num(p[2],-180,180,0),[0,1,2,3].includes(p[3])?p[3]:3]}
  for(const k in o.names||{})if(/^\d+:\d+$/.test(k))s.names[k]=String(o.names[k]).slice(0,30);
  if('full'in o)s.full=o.full?1:0;for(const[k,v]of[['wear',WEAR],['hall',HALLS],['tag3',{geen:1,sectie:1,inst:1,name:1,both:1}],['q',{snel:1,hoog:1}]])if(Object.prototype.hasOwnProperty.call(v,o[k]))s[k]=o[k];
  const cl=(q,n)=>{const b={...LP.klassiek[1]};for(const k in b)b[k]=k[0]=='c'?(/^#[0-9a-f]{6}$/i.test(q[k])?q[k]:b[k]):num(q[k],0,1,b[k]);return{preset:String(n||'').slice(0,40),...b}};if(o.light)s.light=cl(o.light,o.light.preset);for(const k of Object.keys(o.myLight||{}).slice(0,12))s.myLight[k.slice(0,30)]=cl(o.myLight[k],k);
  if(o.fig=='gewoon'||o.fig=='echt')s.fig=o.fig;for(const k in o.av||{})if(/^\d+:\d+$/.test(k))s.av[k]=Math.round(num(o.av[k],0,AV.length-1,0));s.rmode=['geen','rij','vrij'].includes(o.rmode)?o.rmode:o.risers===false?'geen':'rij';s.risers=s.rmode=='rij';s.plat=(Array.isArray(o.plat)?o.plat:[]).slice(0,40).map(p=>({id:num(p.id,1,1e9,uid++),h:num(p.h,5,200,20),pts:(Array.isArray(p.pts)?p.pts:[]).slice(0,60).map(q=>[num(q&&q[0],-20,20,0),num(q&&q[1],0,40,0)])})).filter(p=>p.pts.length>2);if(o.tag3=='speler')s.tag3=/name|both/.test(s.labels)?s.labels:'inst';s.nauto=!!o.nauto;if(o.fx)s.fx={glow:num(o.fx.glow,0,1,.45),dof:num(o.fx.dof,0,1,.25),film:o.fx.film?1:0};if(/^\d+:\d+$/.test(o.spotOn))s.spotOn=o.spotOn;for(const k in o.empty||{})if(/^\d+:\d+$/.test(k))s.empty[k]=1;for(const k in s.meta)s.meta[k]=String((o.meta||{})[k]||'').slice(0,90);
- uid=Math.max(uid,1,...s.secs.map(x=>x.id+1),...s.eq.map(x=>x.id+1),...s.plat.map(x=>x.id+1));return s}
+ uid=Math.max(uid,1,...s.secs.map(x=>x.id+1),...s.eq.map(x=>x.id+1),...s.plat.map(x=>x.id+1));adopt(s);return s}
 let S,mode='2d',sel=null,L,hist=[],hi=-1,zoom=null,measure=false,ml=null;
 const store=()=>{try{localStorage.setItem('orkestplattegrond',JSON.stringify(S))}catch(e){}};
 function commit(){hist=hist.slice(0,hi+1);hist.push(JSON.stringify(S));if(hist.length>80)hist.shift();hi=hist.length-1;store();all()}
@@ -253,22 +254,53 @@ const hw=(s,y)=>{const t=clamp(y/s.d,0,1);return s.w/2*(s.shape=='trap'?1-.3*t:s
 const area=s=>s.w*s.d*(s.shape=='trap'?.85:s.shape=='half'?Math.PI/4:1);
 const inside=(s,x,y,m)=>y>=m&&y<=s.d-m&&Math.abs(x)<=hw(s,Math.min(y+m*.5,s.d))-m;
 const width=(s,i)=>s.oud?I[i].w*(s.seat+s.bet)/.75:I[i].w-.75+s.seat+s.bet;
+/* pos[speler]=[a,b,draaiing,soort]
+   0: iets verschoven, a en b zijn meters langs en dwars op de rij ten opzichte van de eigen plek
+   1: los van de rij, a is de plek langs de boog en b de afstand tot de rij, dus hij beweegt mee met bocht en rijafstand
+   2: los, vast punt bij de dirigent
+   3: vast punt uit een oudere opstelling, de eigen plek in de rij blijft open */
+const loose=(s,k)=>{const p=s.pos&&s.pos[k];return!!p&&(p[3]==1||p[3]==2)};
+const inRow=(s,x)=>{let n=x.n;if(s.pos)for(let j=0;j<x.n;j++)if(loose(s,x.id+':'+j))n--;return n};
+let hold=null,hint=null;
 function rowsOf(s){const max=Math.max(0,...s.secs.map(x=>x.r)),C=s.line?1e5:(1/Math.max(.03,s.k/100)-1)*4,cy=PY-C,rows=[];let R=R0;
  for(let r=1;r<=max;r++){const ss=s.secs.filter(x=>x.r==r);if(!ss.length){rows.push(null);continue}
   const dep=Math.max(...ss.map(x=>I[x.i].d)),prev=rows.filter(Boolean).pop();
   if(prev)R=prev.R+s.gap+Math.max(0,prev.dep-1.2)/2+Math.max(0,dep-1.2)/2;else R=R0+Math.max(0,dep-1.2)/2;
-  const rho=R+C,av=avail(s,rho,cy,dep);rows.push({r,ss,dep,R,rho,av,W:ss.reduce((a,x)=>a+x.n*width(s,x.i),0)})}
+  const rho=R+C,av=avail(s,rho,cy,dep);rows.push({r,ss,dep,R,rho,av,W:ss.reduce((a,x)=>a+inRow(s,x)*width(s,x.i),0)})}
  return{rows,cy,C}}
 function avail(s,rho,cy,dep){let t=0,st=.05/rho;const m=Math.min(.4,dep/2),mb=dep>1.4?dep/2-.05:.35;for(;t<1.62;t+=st){const x=rho*Math.sin(t),y=cy+rho*Math.cos(t);if(y>s.d-mb||!inside(s,x,y,m))break}return t<=0?0:2*rho*Math.min(t,1.62)}
+/* waar een speler staat, in meters op het podium. Losse spelers blijven altijd op het podium staan */
+function spot(s,q,cy,p,us,it){const k=p?p[3]:0;if(k==3)return[p[0],p[1]];const rr=q.rho+(p?p[1]:0),t=((us??0)+(p?p[0]:0))/q.rho;if(!k)return[rr*Math.sin(t),cy+rr*Math.cos(t)];
+ const m=it.big?Math.max(.4,Math.min(it.d/2-.14,.95)):.4,y=clamp(k==2?p[1]:cy+rr*Math.cos(t),m,s.d-m),h=Math.max(0,hw(s,Math.min(y+m*.5,s.d))-m-.01);return[clamp(k==2?p[0]:rr*Math.sin(t),-h,h),y]}
+const r3=v=>Math.round(v*1000)/1000;
+/* wat er gebeurt als speler k op (x,y) wordt losgelaten: iets verschuiven, een plek in een rij, of los */
+function dropAt(k,x,y){const q=L.seats.find(z=>z.key==k),rows=L.rows.filter(Boolean),r=Math.hypot(x,y-L.cy),t=Math.atan2(x,y-L.cy),own=L.rows[q.row-1],free=q.u==null;
+ const others=o=>L.seats.filter(z=>z.row==o.r&&z.u!=null&&z.key!=k),idx=o=>others(o).filter(z=>z.u<t*o.rho).length;
+ if(!free){const a=t*own.rho-q.u,b=r-own.rho;if(Math.hypot(a,b)<.65&&idx(own)==others(own).filter(z=>z.u<q.u).length)return{pos:[r3(a),r3(b),0,0]}}
+ let best=null;for(const o of rows){const d=Math.abs(r-o.rho);if(d<.4&&Math.abs(t*o.rho)<o.av/2+.35&&(!best||d<best.d))best={d,o}}
+ if(best){const o=best.o,z=others(o),i=idx(o),A=z[i-1],B=z[i],u=A&&B?(A.u+A.w/2+B.u-B.w/2)/2:A?A.u+A.w/2+.05:B?B.u-B.w/2-.05:0;return{row:o.r,i,rho:o.rho,u}}
+ if(Math.abs(t)<1.6&&r>rows[0].rho-.6)return{pos:[r3(t*own.rho),r3(r-own.rho),0,1]};return{pos:[r3(x),r3(y),0,2]}}
+/* sleutels van spelers omzetten in alles wat per speler is bewaard */
+function rekey(s,map){for(const n of['pos','names','empty','av']){const o={};for(const k in s[n])if(map[k])o[map[k]]=s[n][k];s[n]=o}if(s.spotOn)s.spotOn=map[s.spotOn]||null}
+/* zet speler k op plek i in rij r. Een groep waar hij tussenuit gaat of in komt, wordt zo nodig gesplitst */
+function moveTo(k,r,i){const from=S.secs.find(x=>x.id==k.split(':')[0]).r,map={},seq=n=>S.secs.filter(x=>x.r==n).flatMap(x=>Array.from({length:x.n},(_,j)=>({i:x.i,part:x.part,id:x.id,key:x.id+':'+j}))),R={[from]:seq(from)};if(r!=from)R[r]=seq(r);
+ const m=R[from].splice(R[from].findIndex(z=>z.key==k),1)[0];delete S.pos[k];let n=0,at=R[r].length;for(let z=0;z<R[r].length;z++){if(loose(S,R[r][z].key))continue;if(n==i){at=z;break}n++}R[r].splice(at,0,m);
+ const used=new Set,out=S.secs.filter(x=>!(x.r in R));for(const x of S.secs)for(let j=0;j<x.n;j++)map[x.id+':'+j]=x.id+':'+j;
+ for(const n in R){let c=null;for(const z of R[n]){if(!c||c.i!=z.i||c.part!=z.part||c.n>=40){const id=used.has(z.id)?uid++:z.id;used.add(id);out.push(c={id,i:z.i,n:0,r:+n,part:z.part})}map[z.key]=c.id+':'+c.n++}}
+ S.secs=out.sort((a,b)=>a.r-b.r);rekey(S,map);return map[k]}
+/* oudere opstellingen: vaste punten gaan voortaan mee met hun rij, zonder dat het beeld verandert */
+function adopt(s){if(!Object.values(s.pos).some(p=>p[3]==3))return;const l=layout(s);for(const q of l.seats){const p=s.pos[q.key],o=l.rows[q.row-1];if(!p||p[3]!=3)continue;const r=Math.hypot(p[0],p[1]-l.cy),t=Math.atan2(p[0],p[1]-l.cy);if(Math.abs(t)<1.6&&r>l.rows.find(Boolean).rho-.6)s.pos[q.key]=[r3(t*o.rho-q.u),r3(r-o.rho),p[2],0]}}
 function layout(s){const{rows,cy,C}=rowsOf(s),seats=[];
- for(const q of rows){if(!q)continue;let f=1,e=0;const nb=q.ss.filter((x,i)=>i&&x.i!=q.ss[i-1].i).length;if(q.av>0){if(q.W>q.av)f=Math.max(.86,q.av/q.W);else if(s.just){if(s.oud)f=Math.min(1.35,q.av/q.W);else if(nb)e=(q.av+s.bet-q.W)/nb}}
+ for(const q of rows){if(!q)continue;let f=1,e=0;const vs=q.ss.filter(x=>inRow(s,x)),nb=vs.filter((x,i)=>i&&x.i!=vs[i-1].i).length,tel={},nr={};for(const x of q.ss){const g=x.i+'|'+x.part;tel[g]=(tel[g]||0)+x.n}
+  if(q.av>0){if(q.W>q.av)f=Math.max(.86,q.av/q.W);else if(s.just){if(s.oud)f=Math.min(1.35,q.av/q.W);else if(nb)e=(q.av+s.bet-q.W)/nb}}
   /* e: extra ruimte tussen twee instrumentgroepen bij uitvullen. De ruimte tussen de stoelen zelf blijft zoals ingesteld */
   const tw=q.W*f+e*nb;let u=-tw/2,k=0;q.t1=tw/2/q.rho;q.t0=-q.t1;
-  let vi=null;for(const x of q.ss){const w=width(s,x.i)*f;if(vi&&vi!=x.i)u+=e;vi=x.i;for(let j=0;j<x.n;j++){const key=x.id+':'+j,t=(u+w/2)/q.rho,p=s.pos[key];u+=w;k++;
-   const X=p?p[0]:q.rho*Math.sin(t),Y=p?p[1]:cy+q.rho*Math.cos(t),dx=-X,dy=PY-Y,h=Math.hypot(dx,dy)||1;
+  let vi=null;for(const x of q.ss){const w=width(s,x.i)*f;const g=x.i+'|'+x.part;if(inRow(s,x)){if(vi&&vi!=x.i)u+=e;vi=x.i}for(let j=0;j<x.n;j++){const key=x.id+':'+j,p=s.pos[key],lo=loose(s,key),us=lo?null:u+w/2,no=nr[g]=(nr[g]||0)+1;if(!lo)u+=w;k++;
+   const[X,Y]=hold&&hold.k==key?[hold.x,hold.y]:spot(s,q,cy,p,us,I[x.i]);
+   const dx=-X,dy=PY-Y,h=Math.hypot(dx,dy)||1;
    const a=(s.line&&!s.toCond?0:Math.atan2(dx/h,-dy/h))+(p?p[2]*Math.PI/180:0);/* 0 = kijkt naar het publiek */
-   const it=I[x.i];seats.push({key,x:X,y:Y,a,it,sec:x,j,row:q.r,k,moved:!!p,out:!inside(s,X,Y,p?.25:it.big?.3:.28)||Y>s.d-(it.big?Math.min(it.d/2-.15,.9):.3),num:k,short:it.big&&x.n==1?it.a:it.a+x.part+(x.n>1?(x.part?'-':' ')+(j+1):''),name:s.names[key]||''})}}}
- seats.forEach((a,i)=>{a.near=(a.moved||0)&&seats.some((b,j)=>j!=i&&Math.hypot(a.x-b.x,a.y-b.y)<Math.min(.55,(s.seat+s.bet)*.8))});
+   const it=I[x.i];seats.push({key,x:X,y:Y,a,it,sec:x,j,row:q.r,k,u:us,w,no,tot:tel[g],moved:!!p||!!(hold&&hold.k==key),out:!inside(s,X,Y,p?.25:it.big?.3:.28)||Y>s.d-(it.big?Math.min(it.d/2-.15,.9):.3),num:k,short:it.big&&tel[g]==1?it.a:it.a+x.part+(tel[g]>1?(x.part?'-':' ')+no:''),name:s.names[key]||''})}}}
+ seats.forEach((a,i)=>{a.near=a.moved&&!(hold&&hold.k==a.key)&&seats.some((b,j)=>j!=i&&Math.hypot(a.x-b.x,a.y-b.y)<Math.min(.55,(s.seat+s.bet)*.8))});
  let bands=[];if(s.rmode=='rij'){let lv=0;const tm=s.line?Math.max(0,...rows.filter(q=>q&&q.r>=s.rfrom).map(q=>q.t1))+.45/1e5:0;const rr=rows.filter(Boolean);rr.forEach((q,i)=>{if(q.r<s.rfrom)return;lv++;const p=rr[i-1],n=rr[i+1],a=p?(p.rho+p.dep/2+q.rho-q.dep/2)/2:q.rho-q.dep/2,b=n?(q.rho+q.dep/2+n.rho-n.dep/2)/2:q.rho+q.dep/2+.15;bands.push({a,b,t:s.line?tm:Math.min(Math.max(q.t1+.25/q.rho,.1),1.7),h:lv*s.rh/100,r:q.r})})}
  const lev0=(x,y)=>{const r=Math.hypot(x,y-cy),t=Math.abs(Math.atan2(x,y-cy));let h=0;for(const b of bands)if(r>=b.a&&r<b.b&&t<=b.t+.02)h=b.h;return h};
  for(const b of bands){b.pts=[];const N=s.line?1:40;const add=(r,t)=>{let y=clamp(cy+r*Math.cos(t),0,s.d),x=r*Math.sin(t),m=hw(s,y);b.pts.push([clamp(x,-m,m),y])};for(let i=0;i<=N;i++)add(b.a,-b.t+2*b.t*i/N);for(let i=N;i>=0;i--)add(b.b,-b.t+2*b.t*i/N)}
@@ -284,13 +316,18 @@ function inPoly(p,x,y){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){co
 const polyA=p=>Math.abs(p.reduce((a,q,i)=>{const n=p[(i+1)%p.length];return a+q[0]*n[1]-n[0]*q[1]},0))/2;
 
 /* ---------- Passend maken ---------- */
-function distribute(s){const t={...s,secs:[],pos:{},names:{}},src=[...s.secs].sort((a,b)=>I[a.i].o-I[b.i].o||a.r-b.r).map(x=>({...x}));
- const cap=(r,deps)=>{const g=t.secs;t.secs=[...g,...[deps]];const q=rowsOf(t).rows[r-1];t.secs=g;return q?q.av*1.1:0};
+/* verdeelt de groepen opnieuw over de rijen. Namen gaan mee, spelers die los staan blijven los */
+function distribute(s){const t={...s,secs:[],pos:{},names:{...s.names},empty:{...s.empty},av:{...s.av}},map={},los=[],src=[...s.secs].sort((a,b)=>I[a.i].o-I[b.i].o||a.r-b.r).map(x=>{const k=[];for(let j=0;j<x.n;j++){const key=x.id+':'+j;loose(s,key)?los.push([x,key]):k.push(key)}return{...x,n:k.length,k}}).filter(x=>x.n);
+ const cap=(r,deps)=>{const g=t.secs;t.secs=[...g,...[deps]];const q=rowsOf(t).rows[r-1];t.secs=g;return q?q.av*1.1:0},ids=new Set;
+ const put=(x,n,r)=>{const id=ids.has(x.id)?uid++:x.id;ids.add(id);x.k.splice(0,n).forEach((k,j)=>map[k]=id+':'+j);t.secs.push({id,i:x.i,part:x.part,n,r})};
  let r=1,used=0,lastBig=false;for(const x of src){const it=I[x.i],w=width(t,x.i),b=it.f=='sl'||it.f=='ov'&&it.big;if(b&&!lastBig&&used){r++;used=0}lastBig=b;let left=x.n;
-  while(left){if(r>9){t.secs.push({...x,id:uid++,n:left,r:9});break}const c=cap(r,{...x,r,n:1}),fitN=Math.min(left,Math.floor((c-used)/w));if(fitN<1){if(!used){t.secs.push({...x,id:uid++,n:left,r});r++;break}r++;used=0;continue}t.secs.push({...x,id:left==x.n?x.id:uid++,n:fitN,r});used+=fitN*w;left-=fitN}}
- return t}
-function tryFit(s){for(const re of[0,1])for(const gap of[1.35,1.25,1.15,1.1])for(const[seat,bet]of[...[.25,.2,.15,.1].map(b=>[s.seat,b]),[Math.min(s.seat,.45),.1]])for(const k of s.line?[s.k]:[...new Set([s.k,100,70,45,25,0])]){let t={...s,gap,seat,bet,k,oud:0,pos:{}};if(re)t=distribute(t);if(!layout(t).bad)return[t,re]}return null}
-$('fit').onclick=()=>{if(!S.secs.length)return toast('Voeg eerst instrumenten toe.');const f=tryFit(S);if(f){S=f[0];sel=null;pop();zoom=null;commit();toast(f[1]?'Past. De spelers zijn opnieuw over de rijen verdeeld.':'Past. De rijafstand en de ruimte tussen de stoelen zijn hierop ingesteld.')}
+  while(left){if(r>9){put(x,left,9);break}const c=cap(r,{...x,r,n:1}),fitN=Math.min(left,Math.floor((c-used)/w));if(fitN<1){if(!used){put(x,left,r);r++;break}r++;used=0;continue}put(x,fitN,r);used+=fitN*w;left-=fitN}}
+ const mx=Math.max(1,...t.secs.map(x=>x.r)),keep={};for(const[x,k]of los){const n=Math.min(x.r,mx);put({...x,k:[k]},1,n);keep[map[k]]=s.pos[k]}
+ rekey(t,map);t.pos=keep;return t}
+/* eerst met alle verplaatste spelers op hun plek, pas als dat niet kan gaan de spelers die buiten vallen terug naar hun rij */
+function tryFit(s){for(const re of[0,1])for(const los of[0,1])for(const gap of[1.35,1.25,1.15,1.1])for(const[seat,bet]of[...[.25,.2,.15,.1].map(b=>[s.seat,b]),[Math.min(s.seat,.45),.1]])for(const k of s.line?[s.k]:[...new Set([s.k,100,70,45,25,0])]){let t={...s,gap,seat,bet,k,oud:0};if(re)t=distribute(t);const l=layout(t);if(!l.bad)return[t,re,0];if(!los)continue;
+  const o=l.seats.filter(q=>q.out);if(!o.every(q=>q.moved))continue;t.pos={...t.pos};o.forEach(q=>delete t.pos[q.key]);if(!layout(t).bad)return[t,re,o.length]}return null}
+$('fit').onclick=()=>{if(!S.secs.length)return toast('Voeg eerst instrumenten toe.');if(!L.bad)return toast(L.near?'Alles staat op het podium. Schuif de rood omlijnde spelers iets op, ze staan te dicht op een ander.':'Alles past al op dit podium, er is niets veranderd.');const f=tryFit(S);if(f){S=f[0];sel=null;pop();zoom=null;commit();toast((f[1]?'Past. De spelers zijn opnieuw over de rijen verdeeld.':'Past. De rijafstand en de ruimte tussen de stoelen zijn hierop ingesteld.')+(f[2]?` ${f[2]} ${f[2]==1?'verplaatste speler stond':'verplaatste spelers stonden'} buiten het podium en ${f[2]==1?'staat':'staan'} weer op de rij.`:''))}
  else{let t=S,i=0;for(;i<60;i++){t={...t,w:t.w*1.03,d:t.d*1.03};const c={...t,gap:1.1,seat:.45,bet:.1,oud:0};if([100,45,0].some(k=>!layout({...c,k,pos:{}}).bad))break}
   toast(`Dit past niet op ${nl(area(S),0)} m². Reken op ongeveer ${Math.ceil(area(t))} m², of haal spelers weg.`)}};
 
@@ -306,6 +343,7 @@ function draw(expo){const f=S.view=='p'?-1:1,X=x=>c1(x)*f,Y=y=>-c1(y)*f,col=v=>e
  o+=`<polygon points="${st}" fill="none" stroke="${col('--ink')}" stroke-width="4"/>`;
  const tx=(x,y,t,sz,c='--mut',w=500,extra='')=>`<text x="${x}" y="${y+sz*.35}" font-size="${sz}" text-anchor="middle" fill="${col(c)}" font-weight="${expo?(w>500?'bold':'normal'):w}" ${extra}>${esc(t)}</text>`;
  if(S.arcs)for(const q of L.rows)if(q){let p='';for(let i=0;i<=40;i++){const t=q.t0+(q.t1-q.t0)*i/40;p+=(i?'L':'M')+X(q.rho*Math.sin(t))+' '+Y(L.cy+q.rho*Math.cos(t))}o+=`<path d="${p}" fill="none" stroke="${col('--mut')}" stroke-dasharray="10 8" stroke-width="2"/>`}
+ if(!expo&&hint&&hint.row){const h=hint,t=h.u/h.rho,P=(r,t)=>X(r*Math.sin(t))+' '+Y(L.cy+r*Math.cos(t)),q=L.rows[h.row-1],m=Math.max(q.t1,Math.abs(t));let p='';for(let i=0;i<=40;i++)p+=(i?'L':'M')+P(h.rho,-m+2*m*i/40);o+=`<path d="${p}" fill="none" stroke="${col('--blue')}" stroke-width="3" stroke-dasharray="10 8"/><path d="M${P(h.rho-.5,t)}L${P(h.rho+.5,t)}" stroke="${col('--blue')}" stroke-width="12" stroke-linecap="round"/>`}
  for(const q of L.rows)if(q){const t=q.t1+.32/q.rho,x=q.rho*Math.sin(t),y=L.cy+q.rho*Math.cos(t);if(y>.1&&Math.abs(x)<hw(S,y)+.3)o+=tx(X(x),Y(y),q.r,22,'--mut',700)}
  o+=tx(0,Y(0)+55*f,'Publiek, voorkant podium',26)+tx(0,Y(S.d)-(S.shape=='half'?34:34)*f,`${nl(S.w,2)} m breed`,24)+`<g transform="translate(${X(-S.w/2)-34*f} ${Y(S.d/2)}) rotate(-90)">${tx(0,0,nl(S.d,2)+' m diep',24)}</g>`;
  for(const e of S.eq){const on=sel=='e'+e.id,w=c1(e.w),d=c1(e.d);o+=`<g class="s" data-k="e${e.id}" transform="translate(${X(e.x)} ${Y(e.y)})"><g transform="rotate(${-e.r})"><rect x="${-w/2}" y="${-d/2}" width="${w}" height="${d}" rx="5" fill="#cfd2d8" stroke="${on?col('--blue'):'#33353b'}" stroke-width="${on?6:2.5}"/></g>${tx(0,0,e.n,clamp(w/e.n.length*1.5,9,20),'--ink',500,'style="fill:#1b1b1f"')}</g>`}
@@ -333,12 +371,18 @@ const zm=(k,c)=>{const v=zoom||full();c=c||[v[0]+v[2]/2,v[1]+v[3]/2];k=clamp(k,v
 let pen=null;const snap=p=>[clamp(Math.round(p[0]*10)/10,-S.w/2,S.w/2),clamp(Math.round(p[1]*10)/10,0,S.d)];
 function startPen(kind){if(mode!='2d')show('2d');if(measure)$('meas').onclick();if(S.rmode!='vrij'){S.rmode='vrij';S.risers=false;commit()}sel=null;pen={kind,pts:[],h:pen?pen.h:S.rh};plan.classList.add('m');$('stage').classList.add('pen');penBar();paint()}
 function endPen(){pen=null;plan.classList.remove('m');$('stage').classList.remove('pen');pop();paint()}
-function penBar(){const b=$('pop');b.hidden=false;b.innerHTML=grp('Vorm',`<div class="seg" id="pk"><button data-v="rect" aria-pressed="${pen.kind=='rect'}">Rechthoek</button><button data-v="vorm" aria-pressed="${pen.kind=='vorm'}">Vrije vorm</button></div><label class="f n">Hoog (cm)<input id="pnh" type="number" min="5" max="200" step="5" value="${pen.h}"></label>`)+grp('Tekenen',`<span class="hint">${pen.kind=='rect'?'Sleep een rechthoek op het podium.':'Klik de hoekpunten aan. Klik op het eerste punt om te sluiten.'}</span>${pen.kind=='vorm'&&pen.pts.length>2?'<button id="pcl" class="pri">Vorm sluiten</button>':''}<button id="pst2">Stoppen</button>`);ctxTab();
- $('pk').onclick=e=>{if(e.target.dataset.v)startPen(e.target.dataset.v)};$('pnh').onchange=e=>{pen.h=num(e.target.value,5,200,pen.h);e.target.value=pen.h};$('pst2').onclick=endPen;if($('pcl'))$('pcl').onclick=closePen}
+function penBar(){const b=$('pop'),v=pen.kind=='vorm',n=pen.pts.length;b.hidden=false;b.innerHTML=grp('Wat teken je?',`<div class="seg" id="pk" role="group" aria-label="Wat teken je?"><button class="ico" data-v="rect" aria-pressed="${!v}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.700" aria-hidden="true"><path d="M2 4.500h14v9H2Z"/></svg>Rechthoek</button><button class="ico" data-v="vorm" aria-pressed="${v}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.700" aria-hidden="true"><path d="M3 6 10 2.500 16 8 12.500 15.500 4 14Z"/></svg>Vrije vorm</button></div><label class="f n">Hoog (cm)<input id="pnh" type="number" min="5" max="200" step="5" value="${pen.h}"></label>`)
+ +grp(v?'Zo teken je een vrije vorm':'Zo teken je een rechthoek',v?'<ol><li>Klik elk hoekpunt aan op het podium.</li><li>Klik op Vorm afmaken, of op het eerste punt.</li></ol>':'<span class="hint">Sleep op het podium van de ene hoek naar de andere. Bij loslaten is hij klaar.</span>')
+ +grp(v?(n?`${n} ${n==1?'punt':'punten'} gezet`:'Nog geen punten'):'Stoppen',(v?`<button id="pcl" class="pri" ${n>2?'':'disabled'}>Vorm afmaken</button><button id="pun" ${n?'':'disabled'}>Punt terug</button>`:'')+'<button id="pst2">Annuleren</button>');ctxTab();
+ $('pk').onclick=e=>{const v=e.target.closest('[data-v]');if(v&&v.dataset.v!=pen.kind)startPen(v.dataset.v)};$('pnh').onchange=e=>{pen.h=num(e.target.value,5,200,pen.h);e.target.value=pen.h};$('pst2').onclick=endPen;if(v){$('pcl').onclick=closePen;$('pun').onclick=()=>{pen.pts.pop();pen.cur=null;penBar();paint()}}}
 function closePen(){let p=pen.pts.filter((q,i,a)=>!i||q[0]!=a[i-1][0]||q[1]!=a[i-1][1]);if(p.length<3||polyA(p)<.1){pen.pts=[];pen.cur=null;penBar();paint();return toast('Deze vorm is te klein.')}const o={id:uid++,h:pen.h,pts:p.map(q=>[...q])};S.plat.push(o);pen=null;plan.classList.remove('m');$('stage').classList.remove('pen');sel='p'+o.id;commit();pop()}
+/* loslaten van een gesleepte speler */
+function drop1(){const{k}=hold,h=hint,q=L.seats.find(z=>z.key==k),rot=(S.pos[k]||[0,0,0])[2],was=S.pos[k]&&S.pos[k][3],wie=q.it.n+(q.tot>1?' '+q.no:'');hold=hint=null;
+ if(h.row){sel=moveTo(k,h.row,h.i);if(rot)S.pos[sel]=[0,0,rot,0];toast(`${wie} heeft nu een plek in rij ${h.row}.`)}
+ else{S.pos[k]=[h.pos[0],h.pos[1],rot,h.pos[3]];if(h.pos[3]&&h.pos[3]!=was)toast(h.pos[3]==1?`${wie} staat los en schuift mee met de bocht en de rijafstand.`:`${wie} staat los bij de dirigent en blijft op dit punt.`)}}
 let dr=null;const ptrs=new Map;let pinch=0;
 plan.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,[e.clientX,e.clientY]);try{plan.setPointerCapture(e.pointerId)}catch(_){}
- if(ptrs.size==2){dr=null;const[a,b]=[...ptrs.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);return}
+ if(ptrs.size==2){if(hold){hold=hint=null;L=layout(S);paint();info()}dr=null;const[a,b]=[...ptrs.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);return}
  const p=pt(e);if(pen){const q=snap(toM(p));if(pen.kind=='rect'){pen.o=q;pen.pts=[q];dr={pen:1}}else{const f=pen.pts[0];if(f&&pen.pts.length>2&&Math.hypot(f[0]-toM(p)[0],f[1]-toM(p)[1])<Math.max(.25,14*(zoom||full())[2]/plan.clientWidth/100)){closePen();return}pen.pts.push(q);pen.cur=null;penBar()}paint();return}if(measure){ml=[p,p];dr={m:1};paint();return}
  const g=e.target.closest('.s');if(g)ctx=null;const again=()=>{const p=pt(e),q=toM(p);if(dr.pan)dr.pan=p;if(dr.p0)dr.p0=q;if(dr.ob){dr.ox=dr.ob[0]-q[0];dr.oy=dr.ob[1]-q[1]}};if(g&&g.dataset.k[0]=='p'){const k=g.dataset.k,o=S.plat.find(x=>'p'+x.id==k),was=sel==k;sel=k;if(was){let v=g.dataset.v,m=g.dataset.m;if(m!==undefined){v=+m+1;const a=o.pts[+m],b=o.pts[(+m+1)%o.pts.length];dr={k,v,ins:[(a[0]+b[0])/2,(a[1]+b[1])/2],sx:e.clientX,sy:e.clientY}}else dr={k,v:v===undefined?-1:+v,p0:toM(p),o0:o.pts.map(q=>[...q]),sx:e.clientX,sy:e.clientY}}else dr={pan:p,sx:e.clientX,sy:e.clientY,keep:1};pop();paint();list();again();return}if(g){const k=g.dataset.k;sel=k;const o=k[0]=='e'?S.eq.find(x=>'e'+x.id==k):L.seats.find(x=>x.key==k),q=toM(p);dr={k,ob:[o.x,o.y],ox:o.x-q[0],oy:o.y-q[1],sx:e.clientX,sy:e.clientY};pop();paint();list();again()}else dr={pan:p,sx:e.clientX,sy:e.clientY}});
 plan.addEventListener('pointermove',e=>{if(pen&&pen.kind=='vorm'&&pen.pts.length&&ptrs.size<2){pen.cur=snap(toM(pt(e)));paint();return}if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,[e.clientX,e.clientY]);
@@ -348,8 +392,8 @@ plan.addEventListener('pointermove',e=>{if(pen&&pen.kind=='vorm'&&pen.pts.length
  if(dr.pan){const v=zoom||full();zoom=[v[0]+dr.pan[0]-p[0],v[1]+dr.pan[1]-p[1],v[2],v[3]];paint();return}
  if(dr.k[0]=='p'){const o=S.plat.find(z=>'p'+z.id==dr.k);if(!o)return;if(dr.ins){o.pts.splice(dr.v,0,dr.ins);dr.ins=null}if(dr.v>=0)o.pts[dr.v]=snap(toM(p));else{const q=toM(p),X0=dr.o0.map(z=>z[0]),Y0=dr.o0.map(z=>z[1]),dx=clamp(Math.round((q[0]-dr.p0[0])*10)/10,-S.w/2-Math.min(...X0),S.w/2-Math.max(...X0)),dy=clamp(Math.round((q[1]-dr.p0[1])*10)/10,-Math.min(...Y0),S.d-Math.max(...Y0));o.pts=dr.o0.map(z=>[Math.round((z[0]+dx)*100)/100,Math.round((z[1]+dy)*100)/100])}L=layout(S);paint();info();return}
  const q=toM(p),x=Math.round((q[0]+dr.ox)*20)/20,y=Math.round((q[1]+dr.oy)*20)/20;
- if(dr.k[0]=='e')Object.assign(S.eq.find(z=>'e'+z.id==dr.k),{x,y});else S.pos[dr.k]=[x,y,(S.pos[dr.k]||[0,0,0])[2]];L=layout(S);paint();info()});
-const up=e=>{ptrs.delete(e.pointerId);if(dr&&dr.pen){dr=null;if(pen){if(pen.pts.length>2)closePen();else{pen.pts=[];paint()}}return}if(dr){if(dr.k&&dr.go){commit();pop()}else if(dr.pan&&!dr.go&&sel&&!dr.keep){sel=null;pop();paint();list()}}dr=null};
+ if(dr.k[0]=='e')Object.assign(S.eq.find(z=>'e'+z.id==dr.k),{x,y});else{hold={k:dr.k,x,y};L=layout(S);hint=dropAt(dr.k,x,y);paint();info();return}L=layout(S);paint();info()});
+const up=e=>{ptrs.delete(e.pointerId);if(dr&&dr.pen){dr=null;if(pen){if(pen.pts.length>2)closePen();else{pen.pts=[];paint()}}return}if(dr){if(dr.k&&dr.go){if(hold)drop1();commit();pop()}else if(dr.pan&&!dr.go&&sel&&!dr.keep){sel=null;pop();paint();list()}}dr=null};
 plan.addEventListener('pointerup',up);plan.addEventListener('pointercancel',up);
 plan.addEventListener('wheel',e=>{e.preventDefault();zm(Math.exp(-e.deltaY*.0012),pt(e))},{passive:false});
 $('zi').onclick=()=>zm(1.25);$('zo').onclick=()=>zm(.8);$('zf').onclick=()=>{zoom=null;paint()};
@@ -369,10 +413,10 @@ function pop0(){const b=$('pop');if(pen)return penBar();if(!sel){b.hidden=true;r
   $('pn').onchange=v=>{e.n=v.target.value.slice(0,30)||'Blok';commit()};[['pw','w',.2,10],['pd','d',.2,10],['ph','h',.05,4],['pr','r',-180,180]].forEach(([i,k,a,z])=>$(i).onchange=v=>{e[k]=num(v.target.value,a,z,e[k]);v.target.value=e[k];commit()});
   $('px').onclick=()=>{S.eq=S.eq.filter(x=>x!=e);sel=null;pop();commit()}}
  else{const q=L.seats.find(x=>x.key==sel);if(!q){sel=null;b.hidden=true;return}const p=S.pos[sel];
-  b.innerHTML=grp('Speler',`<span class="who">${esc(q.it.n)} ${q.sec.n>1?q.j+1:''}</span>`+f('Naam','pn',q.name,'nmw'))+grp('Plaats',f('Draaien (°)','pr',p?p[2]:0,'n','number','step="15"')+`<button id="pb" ${p?'':'disabled'}>Terug op rij</button>`)+grp('In 3D',`<button id="pe" aria-pressed="${!!S.empty[sel]}">${S.empty[sel]?'Speler tonen':'Lege stoel'}</button>${S.fig=='echt'?'<button id="pv">Ander figuur</button>':''}<button id="ps">${S.spotOn==sel&&S.light.spot?'Spot uit':'Spot erop'}</button>`)+grp('Bezetting','<button id="px" class="del">Verwijderen</button>');const k=sel;if($('pv'))$('pv').onclick=()=>{const i=L.seats.findIndex(x=>x.key==k),q0=L.seats[i];S.av[k]=((S.av[k]??(i*7+q0.row*3)%AV.length)+1)%AV.length;commit();if(mode!='3d')toast('Het andere figuur zie je in de 3D-weergave.')};
+  b.innerHTML=grp('Speler',`<span class="who">${esc(q.it.n)} ${q.tot>1?q.no:''}</span>`+f('Naam','pn',q.name,'nmw'))+grp('Plaats',f('Draaien (°)','pr',p?p[2]:0,'n','number','step="15"')+`<button id="pb" ${p?'':'disabled'}>Terug op rij</button><span class="hint">${loose(S,sel)?'Staat los van de rijen.':`Rij ${q.row}. Sleep naar een andere plek of rij.`}</span>`)+grp('In 3D',`<button id="pe" aria-pressed="${!!S.empty[sel]}">${S.empty[sel]?'Speler tonen':'Lege stoel'}</button>${S.fig=='echt'?'<button id="pv">Ander figuur</button>':''}<button id="ps">${S.spotOn==sel&&S.light.spot?'Spot uit':'Spot erop'}</button>`)+grp('Bezetting','<button id="px" class="del">Verwijderen</button>');const k=sel;if($('pv'))$('pv').onclick=()=>{const i=L.seats.findIndex(x=>x.key==k),q0=L.seats[i];S.av[k]=((S.av[k]??(i*7+q0.row*3)%AV.length)+1)%AV.length;commit();if(mode!='3d')toast('Het andere figuur zie je in de 3D-weergave.')};
   $('pe').onclick=()=>{if(S.empty[k])delete S.empty[k];else S.empty[k]=1;commit();pop()};$('ps').onclick=()=>{const on=!(S.spotOn==k&&S.light.spot);S.spotOn=on?k:null;S.light.spot=on?1:0;commit();pop();if(on&&mode!='3d')toast('De spot zie je in de 3D-weergave.')};
   $('pn').onchange=v=>{let on=false;if(v.target.value.trim()){S.names[k]=v.target.value.trim().slice(0,30);on=showNames()}else delete S.names[k];commit();if(on)toast('Namen staan nu op de stoelen en in 3D. Uitzetten kan bij Bezetting (Tekst op de stoel) en bij Zaal en licht (Bordjes).')};
-  $('pr').onchange=v=>{const z=L.seats.find(x=>x.key==k);S.pos[k]=[z.x,z.y,num(v.target.value,-180,180,0)];commit();pop()};
+  $('pr').onchange=v=>{const z=S.pos[k]||[0,0,0,0];z[2]=num(v.target.value,-180,180,0);S.pos[k]=z;if(!z[0]&&!z[1]&&!z[2]&&!z[3])delete S.pos[k];commit();pop()};
   $('pb').onclick=()=>{delete S.pos[k];commit();pop()};$('px').onclick=()=>removeSeat(q)}}
 function removeSeat(q){const s=q.sec,j=q.j;for(const m of[S.pos,S.names,S.empty,S.av]){delete m[s.id+':'+j];for(let i=j+1;i<s.n;i++)if(m[s.id+':'+i]!==undefined){m[s.id+':'+(i-1)]=m[s.id+':'+i];delete m[s.id+':'+i]}}
  const t=S.secs.find(x=>x.id==s.id);t.n--;if(t.n<1)S.secs=S.secs.filter(x=>x!=t);sel=null;pop();commit()}
@@ -403,7 +447,7 @@ for(const k in nums){$(k).onchange=()=>{S[k]=num($(k).value,...nums[k],S[k]);if(
 $('area').onchange=()=>{const a=num($('area').value,9,1200,area(S)),q=Math.sqrt(a/area(S));S.w=clamp(Math.round(S.w*q*100)/100,3,40);S.d=clamp(Math.round(S.d*q*100)/100,3,40);zoom=null;commit()};
 for(const k of['just','arcs','toCond','col'])$(k).onchange=()=>{S[k]=$(k).checked;if(k=='just')S.oud=0;commit()};
 for(const k of['shape','stands','full','view'])$(k).onclick=e=>{const v=e.target.dataset.v;if(v===undefined)return;S[k]=/stands|full/.test(k)?+v:v;if(k=='full')return setFull(+v);zoom=null;commit()};
-$('line').onclick=e=>{const v=e.target.dataset.v;if(v===undefined)return;S.line=v=='1';zoom=null;commit()};$('rmode').onclick=e=>{const v=e.target.dataset.v;if(!v)return;S.rmode=v;S.risers=v=='rij';if(pen)endPen();if(sel&&sel[0]=='p'){sel=null;pop()}commit();if(v=='vrij'&&!S.plat.length)startPen('rect')};$('platset').onclick=e=>{const v=e.target.dataset.p;if(v)startPen(v)};
+$('line').onclick=e=>{const v=e.target.dataset.v;if(v===undefined)return;S.line=v=='1';zoom=null;commit()};$('rmode').onclick=e=>{const v=e.target.dataset.v;if(!v)return;S.rmode=v;S.risers=v=='rij';if(pen)endPen();if(sel&&sel[0]=='p'){sel=null;pop()}commit()};$('platset').onclick=e=>{const v=e.target.closest('[data-p]');if(v)startPen(v.dataset.p)};
 $('title').onchange=()=>{S.title=$('title').value.trim()||'Opstelling';commit()};$('notes').onchange=()=>{S.notes=$('notes').value;commit()};
 function fields(){for(const k in nums)if(document.activeElement!=$(k)||$(k).type=='range')$(k).value=S[k];$('area').value=Math.round(area(S)*10)/10;$('gapv').textContent=nl(S.gap,2)+' m';const m2=v=>v.toFixed(2).replace('.',',')+' m';$('gapv').textContent=m2(S.gap);$('seatv').textContent=m2(S.seat);$('betv').textContent=m2(S.bet);
  for(const k of['just','arcs','toCond','col'])$(k).checked=S[k];$('riserset').hidden=S.rmode!='rij';$('platset').hidden=S.rmode!='vrij';$('rk').hidden=S.line;$('rc2').hidden=!S.line;for(const b of $('line').children)b.setAttribute('aria-pressed',(b.dataset.v=='1')==S.line);for(const b of $('rmode').children)b.setAttribute('aria-pressed',b.dataset.v==S.rmode);
@@ -731,7 +775,7 @@ const small=matchMedia('(max-width:760px)');
 function setTab(t){tab=t;if(t!='sel')work=t;for(const b of document.querySelectorAll('nav [data-t]'))b.setAttribute('aria-current',b.dataset.t==t);for(const p of $('rib').children)if(p.dataset.t)p.hidden=p.dataset.t!=t;$('rib').scrollTop=0;
  $('side').hidden=!(t=='bezetting'||t=='sel'&&work=='bezetting'&&!small.matches);closePan()}
 function ctxTab(){const id=pen?'pen':sel;$('tSel').hidden=!id;if(!id){ctx=null;if(tab=='sel')setTab(work);return}
- const q=sel&&L.seats.find(x=>x.key==sel),e=sel&&S.eq.find(x=>'e'+x.id==sel);$('tSelT').textContent=pen?'Verhoging tekenen':q?'Speler: '+q.it.n+(q.sec.n>1?' '+(q.j+1):''):e?e.n:'Verhoging';if(id!=ctx){ctx=id;setTab('sel')}}
+ const q=sel&&L.seats.find(x=>x.key==sel),e=sel&&S.eq.find(x=>'e'+x.id==sel);$('tSelT').textContent=pen?'Verhoging tekenen':q?'Speler: '+q.it.n+(q.tot>1?' '+q.no:''):e?e.n:'Verhoging';if(id!=ctx){ctx=id;setTab('sel')}}
 function fold(v){document.body.classList.toggle('fold',v);$('fold').textContent=v?'Lint uitklappen':'Lint inklappen';closePan();try{localStorage.setItem('orkestplattegrond-lint',v?'1':'')}catch(e){}}
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=document.body.classList.contains('fold');if(b.id=='fold')return fold(!f);const t=b.dataset.t;if(small.matches&&t==tab&&!f)return fold(true);if(f)fold(false);setTab(t);
  if(t=='zaal'){if(mode!='3d')show('3d')}else if(t!='sel'&&mode=='3d')show('2d')};
