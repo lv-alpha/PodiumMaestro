@@ -6,10 +6,15 @@ Een opstellingsplanner voor harmonie, fanfare, brassband, bigband en symfonieork
 
 ## Wat kan het
 
+**Lint**
+- Alle opties op vier tabbladen: Podium, Bezetting, Opstelling, en Zaal en licht
+- Klik je iets op het podium aan, dan verschijnt er een eigen tabblad bij
+
 **Plattegrond**
 - Podium op breedte, diepte of oppervlakte, in drie vormen
 - 45 instrumenten, met aantal, rij en partij
 - Rijen in een boog of helemaal recht
+- Rijafstand, stoelbreedte en ruimte tussen de stoelen apart instelbaar, of rijen automatisch uitvullen
 - Verhogingen per rij of vrij getekend
 - Spelers verslepen, draaien en een naam geven, of een ledenlijst uit Excel plakken
 - Waarschuwing als iemand buiten het podium of half op een verhoging staat
