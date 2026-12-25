@@ -13,6 +13,7 @@ Een opstellingsplanner voor harmonie, fanfare, brassband, bigband en symfonieork
 **Plattegrond**
 - Podium op breedte, diepte of oppervlakte, in drie vormen
 - 45 instrumenten, met aantal, rij en partij
+- Nummering per sectie van links naar rechts of andersom, en desgewenst een eigen partij per speler
 - Rijen in een boog of helemaal recht
 - Rijafstand, stoelbreedte en ruimte tussen de stoelen apart instelbaar, met uitvullen van de rij als losse optie
 - Verhogingen per rij of vrij getekend
